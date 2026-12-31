@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Test CTU101 - Sample 1 | Kuiz Back to School</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Titles/Badges) & Plus Jakarta Sans (Legible Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chalkboard: #1d4430;
+      --chalkboard-dark: #143223;
+      --wood: #9b6131;
+      --wood-dark: #6f421d;
+      --paper: #fdfbf7;
+      --paper-line: #dbeafe;
+      --margin-red: #f2a6a6;
+      --pencil-yellow: #f5c542;
+      --grading-red: #d9381e;
+      --sticky-yellow: #fef08a;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3efe6;
+      background-image:
+        radial-gradient(#d6cfc2 1px, transparent 1px),
+        radial-gradient(#d6cfc2 1px, #f3efe6 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Chalkboard Header & Accents */
+    .chalkboard {
+      background: radial-gradient(circle at 20% 20%, #25573d 0%, #1a3d2b 60%, #132e20 100%);
+      border: 8px solid var(--wood);
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.45),
+        0 10px 25px rgba(0, 0, 0, 0.18),
+        0 0 0 3px var(--wood-dark);
+      position: relative;
+    }
+
+    .chalkboard::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      pointer-events: none;
+    }
+
+    /* Lined Notebook Paper Card */
+    .notebook-card {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--paper-line) 31px,
+        var(--paper-line) 32px
+      );
+      background-position: 0 18px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.1), 0 2px 6px rgba(31, 41, 55, 0.06);
+      border: 1px solid #e5dfd3;
+    }
+
+    .notebook-margin {
+      border-left: 2px solid var(--margin-red);
+    }
+
+    /* Sticky Note Callout */
+    .sticky-note {
+      background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+      box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #eab308;
+      position: relative;
+    }
+
+    /* Wooden Ruler Progress Bar */
+    .ruler-track {
+      background: linear-gradient(180deg, #f7d36a 0%, #e5b334 100%);
+      border: 2px solid #b47b19;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ruler-ticks {
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(120, 72, 12, 0.45) 0px,
+        rgba(120, 72, 12, 0.45) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+    }
+
+    /* OMR Option Strip */
+    .omr-option {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .omr-option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(29, 68, 48, 0.12);
+      border-color: #1d4430;
+    }
+
+    .omr-bubble {
+      transition: all 0.18s ease;
+    }
+
+    /* Red Ink Grade Stamp */
+    .grade-stamp {
+      border: 5px double var(--grading-red);
+      color: var(--grading-red);
+      transform: rotate(-8deg);
+      box-shadow: 0 0 0 2px rgba(217, 56, 30, 0.12);
+      animation: stampPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efeae0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8a992;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8f7e66;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas (for high scores >= 75%) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- Top Classroom Header Bar -->
+  <header class="w-full bg-[#1d4430] border-b-4 border-[#9b6131] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-2xl select-none" aria-hidden="true">🏫</span>
+        <div class="truncate">
+          <h1 class="font-display font-bold text-base sm:text-lg leading-tight tracking-wide text-amber-300 truncate">
+            Final Test CTU101 - Sample 1
+          </h1>
+          <p class="text-[11px] sm:text-xs text-emerald-100/90 truncate">
+            Prinsip-Prinsip Asas Islam • UiTM Julai 2025
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" type="button" title="Bunyi On/Off"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition active:scale-95">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline" id="soundLabel">Bunyi</span>
+        </button>
+
+        <!-- Home / Restart Button (visible during quiz/end) -->
+        <button id="homeBtn" type="button"
+          class="hidden px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition active:scale-95">
+          <span>🏠</span>
+          <span class="hidden sm:inline">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-8">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen" class="animate-enter space-y-6">
+      <!-- Chalkboard Hero -->
+      <div class="chalkboard rounded-3xl p-6 sm:p-10 text-white text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold mb-4">
+          <span>📚</span>
+          <span>EDISI ULANG KAJI • BACK TO SCHOOL</span>
+          <span>✏️</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow mb-3">
+          Final Test CTU101 - Sample 1
+        </h2>
+        <p class="text-emerald-100 text-sm sm:text-lg max-w-2xl mx-auto mb-6">
+          Prinsip-Prinsip Asas Islam • <strong class="text-amber-300">50 Soalan Objektif</strong>
+        </p>
+
+        <!-- Classroom Decorative Badges -->
+        <div class="flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm">
+          <span class="px-3.5 py-1.5 rounded-xl bg-black/25 border border-white/15 flex items-center gap-1.5">
+            <span>📝</span> Skema Jawapan Rasmi
+          </span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-black/25 border border-white/15 flex items-center gap-1.5">
+            <span>⏱️</span> Masa Peperiksaan: 1 Jam 15 Minit
+          </span>
+          <span class="px-3.5 py-1.5 rounded-xl bg-black/25 border border-white/15 flex items-center gap-1.5">
+            <span>🍎</span> Kad Laporan &amp; Semakan
+          </span>
+        </div>
+      </div>
+
+      <!-- Mode Selection Notebook Card -->
+      <div class="notebook-card rounded-3xl p-5 sm:p-8">
+        <div class="notebook-margin pl-4 sm:pl-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🎒</span> Pilih Mod Permainan
+              </h3>
+              <p class="text-sm text-slate-600">Pilih gaya ulang kaji yang paling sesuai dengan persediaan anda hari ini.</p>
+            </div>
+
+            <!-- Shuffle Option -->
+            <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-amber-50 border-2 border-amber-200 cursor-pointer select-none hover:bg-amber-100/70 transition">
+              <input id="shuffleCheckbox" type="checkbox" class="w-5 h-5 accent-[#1d4430] rounded cursor-pointer" />
+              <span class="text-sm font-bold text-slate-700">🔀 Rawakkan Susunan Soalan</span>
+            </label>
+          </div>
+
+          <!-- Two Mode Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <!-- Practice Mode -->
+            <button id="startPracticeBtn" type="button"
+              class="group text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-600 shadow-sm hover:shadow-lg transition-all active:scale-[0.99] flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-12 h-12 rounded-2xl bg-emerald-100 text-2xl flex items-center justify-center group-hover:scale-110 transition">📖</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Disyorkan untuk Ulang Kaji</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-slate-800 mb-1.5">Mod Latihan</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Semakan jawapan <strong>serta-merta</strong> selepas memilih pilihan. Paparan jawapan betul/salah, skor langsung, dan kiraan <em>streak</em>.
+                </p>
+              </div>
+              <div class="w-full py-2.5 px-4 rounded-xl bg-[#1d4430] group-hover:bg-[#143223] text-white font-bold text-center text-sm flex items-center justify-center gap-2 transition">
+                <span>Mula Mod Latihan</span>
+                <span>→</span>
+              </div>
+            </button>
+
+            <!-- Exam Mode -->
+            <button id="startExamBtn" type="button"
+              class="group text-left p-5 sm:p-6 rounded-2xl bg-white border-2 border-amber-300 hover:border-amber-600 shadow-sm hover:shadow-lg transition-all active:scale-[0.99] flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-12 h-12 rounded-2xl bg-amber-100 text-2xl flex items-center justify-center group-hover:scale-110 transition">⏱️</span>
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Simulasi Sebenar</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-slate-800 mb-1.5">Mod Peperiksaan</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Pemasa undur <strong>1 Jam 15 Minit</strong>. Jawapan hanya disemak selepas hantar. Boleh tanda (<em>flag</em>) soalan &amp; lompat melalui Kertas Jawapan 1-50.
+                </p>
+              </div>
+              <div class="w-full py-2.5 px-4 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-slate-900 font-bold text-center text-sm flex items-center justify-center gap-2 transition">
+                <span>Mula Mod Peperiksaan</span>
+                <span>→</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Keyboard Shortcuts Tip -->
+          <div class="p-3.5 rounded-2xl bg-slate-100/90 border border-slate-200 text-xs sm:text-sm text-slate-600 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <span class="font-bold text-slate-700">⌨️ Pintasan Papan Kekunci:</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">A</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">B</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">C</kbd> <kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">D</kbd> Pilih Jawapan</span>
+            <span><kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">Enter</kbd> / <kbd class="px-1.5 py-0.5 bg-white border rounded font-bold text-slate-800">→</kbd> Soalan Seterusnya</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. QUIZ INTERFACE ==================== -->
+    <section id="quizScreen" class="hidden space-y-4 sm:space-y-5">
+      <!-- Top Status Strip -->
+      <div class="bg-white/95 backdrop-blur rounded-2xl p-3.5 sm:p-4 border border-amber-200/80 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Question Counter & Mode Pill -->
+          <div class="flex items-center gap-2">
+            <span id="modeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              📖 Mod Latihan
+            </span>
+            <span id="questionCounter" class="font-display font-bold text-slate-800 text-base sm:text-lg">
+              Soalan 1 / 50
+            </span>
+          </div>
+
+          <!-- Right Status: Score+Streak (Practice) OR Timer (Exam) + Kertas Jawapan Button -->
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Practice Stats -->
+            <div id="practiceStats" class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold">
+                ✅ Skor: <span id="liveScore">0</span>
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold">
+                🔥 Streak: <span id="liveStreak">0</span>
+              </span>
+            </div>
+
+            <!-- Exam Timer -->
+            <div id="examTimerBox" class="hidden px-3.5 py-1 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+              <span>⏱️</span>
+              <span id="timerDisplay">01:15:00</span>
+            </div>
+
+            <!-- Kertas Jawapan (1-50) Drawer Trigger -->
+            <button id="openOmrBtn" type="button"
+              class="px-3 py-1.5 rounded-xl bg-[#1d4430] hover:bg-[#143223] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition active:scale-95">
+              <span>📋</span>
+              <span>Kertas Jawapan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wooden Ruler Progress Bar -->
+        <div class="space-y-1">
+          <div class="ruler-track h-4 rounded-full w-full shadow-inner">
+            <div id="progressBarFill" class="h-full bg-[#1d4430] transition-all duration-300 rounded-l-full" style="width: 2%;"></div>
+            <div class="ruler-ticks absolute inset-0 pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question Notebook Card -->
+      <div id="questionCard" class="notebook-card rounded-3xl p-5 sm:p-8 animate-enter">
+        <div class="notebook-margin pl-4 sm:pl-6 space-y-5">
+
+          <!-- Question Header Row (Number + Flag Button in Exam Mode) -->
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span id="qNumberTag" class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-amber-300 text-slate-900 font-display font-bold text-sm shadow-sm">
+                SOALAN #1
+              </span>
+              <span id="retryTag" class="hidden px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">
+                🔄 Ulang Soalan Salah
+              </span>
+            </div>
+
+            <button id="flagBtn" type="button"
+              class="hidden px-3 py-1.5 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95">
+              <span id="flagIcon">🚩</span>
+              <span id="flagText">Tanda Soalan</span>
+            </button>
+          </div>
+
+          <!-- Optional Stimulus / Nota / Situasi Box -->
+          <div id="stimulusContainer" class="hidden sticky-note rounded-2xl p-4 sm:p-5 text-slate-800">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-2">
+              <span>📌</span>
+              <span>Nota / Situasi</span>
+            </div>
+            <div id="stimulusContent" class="text-sm sm:text-base leading-relaxed font-medium"></div>
+          </div>
+
+          <!-- Question Text -->
+          <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            <!-- Injected by JS -->
+          </h3>
+
+          <!-- Optional Roman Numeral Items (i, ii, iii, iv) -->
+          <div id="romanItemsContainer" class="hidden bg-white/85 border border-slate-200 rounded-2xl p-4 space-y-2">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Options A, B, C, D (OMR Style) -->
+          <div id="optionsContainer" class="space-y-3 pt-1">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Instant Feedback Banner (Practice Mode) -->
+          <div id="feedbackBanner" class="hidden rounded-2xl p-4 border-2 text-sm sm:text-base font-semibold flex items-center gap-3">
+            <span id="feedbackIcon" class="text-2xl"></span>
+            <div id="feedbackText"></div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="pt-4 border-t border-slate-200/90 flex flex-wrap items-center justify-between gap-3">
+            <button id="prevBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm flex items-center gap-1.5 transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>←</span>
+              <span>Sebelum</span>
+            </button>
+
+            <div class="flex items-center gap-2.5 ml-auto">
+              <button id="submitExamBtn" type="button"
+                class="hidden px-5 py-2.5 rounded-xl bg-[#d9381e] hover:bg-red-700 text-white font-bold text-sm shadow-md flex items-center gap-2 transition active:scale-95">
+                <span>📬</span>
+                <span>Hantar Kertas Jawapan</span>
+              </button>
+
+              <button id="nextBtn" type="button"
+                class="px-5 py-2.5 rounded-xl bg-[#1d4430] hover:bg-[#143223] text-white font-bold text-sm shadow-md flex items-center gap-2 transition active:scale-95">
+                <span id="nextBtnText">Seterusnya</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. END SCREEN (KAD LAPORAN) ==================== -->
+    <section id="endScreen" class="hidden animate-enter space-y-6">
+      <div class="notebook-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+        <div class="notebook-margin pl-4 sm:pl-6 space-y-6">
+          <!-- Report Card Header -->
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b-2 border-dashed border-slate-300 pb-5">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+                <span>🎓</span> KAD LAPORAN KEPUTUSAN
+              </div>
+              <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+                Final Test CTU101 - Sample 1
+              </h2>
+              <p id="reportSubtitle" class="text-sm text-slate-600 mt-1">
+                Tahniah kerana berjaya menamatkan kuiz!
+              </p>
+            </div>
+
+            <!-- Red Ink Grade Stamp -->
+            <div class="self-center sm:self-auto">
+              <div id="gradeStamp" class="grade-stamp rounded-2xl px-6 py-3 text-center select-none bg-red-50/40">
+                <div class="text-[10px] font-extrabold tracking-widest uppercase">GRED RASMI</div>
+                <div id="gradeLetter" class="font-display text-4xl sm:text-5xl font-bold leading-none mt-0.5">A+</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-xs font-bold text-emerald-700 uppercase">Markah</div>
+              <div id="finalScoreText" class="font-display text-2xl sm:text-3xl font-bold text-emerald-900 mt-1">0 / 50</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+              <div class="text-xs font-bold text-amber-800 uppercase">Peratusan</div>
+              <div id="finalPercentText" class="font-display text-2xl sm:text-3xl font-bold text-amber-900 mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center">
+              <div class="text-xs font-bold text-sky-800 uppercase">Ketepatan</div>
+              <div id="finalAccuracyText" class="font-display text-2xl sm:text-3xl font-bold text-sky-900 mt-1">0%</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-center">
+              <div class="text-xs font-bold text-purple-800 uppercase">Masa Diambil</div>
+              <div id="finalTimeText" class="font-display text-2xl sm:text-3xl font-bold text-purple-900 mt-1">00:00</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button id="retryWrongBtn" type="button"
+              class="hidden px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md flex items-center gap-2 transition active:scale-95">
+              <span>🔄</span>
+              <span>Ulang Soalan Salah (<span id="wrongCountBadge">0</span>)</span>
+            </button>
+
+            <button id="playAgainBtn" type="button"
+              class="px-5 py-3 rounded-2xl bg-[#1d4430] hover:bg-[#143223] text-white font-bold text-sm shadow-md flex items-center gap-2 transition active:scale-95">
+              <span>🎒</span>
+              <span>Main Semula</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Answers Section -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+            <span>🔎</span> Semak Jawapan
+          </h3>
+
+          <!-- Filter Tabs -->
+          <div class="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200 self-start sm:self-auto">
+            <button data-filter="all" type="button" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1d4430] text-white transition">
+              Semua
+            </button>
+            <button data-filter="wrong" type="button" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+              Salah Sahaja
+            </button>
+            <button data-filter="correct" type="button" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+              Betul Sahaja
+            </button>
+          </div>
+        </div>
+
+        <div id="reviewList" class="space-y-4">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== OMR KERTAS JAWAPAN MODAL ==================== -->
+  <div id="omrModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-[#fdfbf7] w-full max-w-2xl rounded-3xl border-4 border-[#9b6131] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="bg-[#1d4430] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-amber-300">📋 Kertas Jawapan (1 - 50)</h3>
+          <p class="text-xs text-emerald-100">Klik mana-mana nombor untuk terus ke soalan tersebut.</p>
+        </div>
+        <button id="closeOmrBtn" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-lg flex items-center justify-center transition">✕</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="px-5 py-3 bg-amber-50/90 border-b border-amber-200 flex flex-wrap gap-3 text-xs font-semibold text-slate-700">
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#1d4430] inline-block"></span> Semasa</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sky-200 border border-sky-400 inline-block"></span> Dijawab</span>
+        <span id="legendPractice" class="flex items-center gap-3">
+          <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Betul</span>
+          <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Salah</span>
+        </span>
+        <span id="legendExam" class="hidden flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-300 border border-amber-600 inline-block"></span> Ditanda (Flag)</span>
+      </div>
+
+      <!-- Grid -->
+      <div id="omrGrid" class="p-5 grid grid-cols-5 sm:grid-cols-10 gap-2 overflow-y-auto">
+        <!-- Injected by JS -->
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-100 border-t border-slate-200 flex items-center justify-between text-xs sm:text-sm">
+        <span id="omrSummary" class="font-bold text-slate-700">Dijawab: 0 / 50</span>
+        <button id="omrCloseFooterBtn" type="button" class="px-4 py-2 rounded-xl bg-[#1d4430] text-white font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL (NO alert/confirm) ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-2 border-amber-300 space-y-4">
+      <div class="flex items-center gap-3">
+        <span id="confirmIcon" class="text-3xl">📬</span>
+        <h3 id="confirmTitle" class="font-display text-xl font-bold text-slate-900">Hantar Kertas Jawapan?</h3>
+      </div>
+      <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+          Batal
+        </button>
+        <button id="confirmOkBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#d9381e] hover:bg-red-700 text-white font-bold text-sm transition">
+          Ya, Teruskan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs text-slate-500">
+    Final Test CTU101 - Sample 1 • Prinsip-Prinsip Asas Islam (UiTM Julai 2025)
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 50 VERBATIM QUESTIONS & ANSWER SCHEME
+    // =========================================================================
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        q: "Manakah antara berikut BUKAN merupakan sebab keperluan beragama?",
+        options: {
+          A: "Fitrah manusia yang memiliki naluri beragama",
+          B: "Kecenderungan manusia hidup menurut peraturan",
+          C: "Kehebatan manusia mengenal diri dan persoalan hidup",
+          D: "Keterbatasan akal fikiran manusia menentukan kebenaran"
+        },
+        answer: "C"
+      },
+      {
+        id: 2,
+        q: "Manakah antara berikut merupakan sumber tafsiran yang disepakati menurut Islam?",
+        items: ["i. Ijmak", "ii. Qiyas", "iii. Istihsan", "iv. Sadd al-dzarai'"],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 3,
+        q: "Manakah antara berikut BENAR mengenai kategori sunah?",
+        items: ["i. Fi'liyyah", "ii. Qauliyyah", "iii. Taqririyyah", "iv. Khalqiyyah"],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 4,
+        q: "Apakah nama lain selain al-Quran?",
+        options: {
+          A: "Al-Nas",
+          B: "Al-Afwa",
+          C: "Al-Furqan",
+          D: "Al-Quddus"
+        },
+        answer: "C"
+      },
+      {
+        id: 5,
+        q: "Manakah antara berikut merupakan syarat-syarat ijmak?",
+        items: [
+          "i. Berkaitan hukum syarak",
+          "ii. Berlaku dalam kalangan mujtahid",
+          "iii. Persepakatan sebahagian mujtahid",
+          "iv. Selepas kewafatan Nabi Muhammad SAW"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        q: "Manakah antara berikut BENAR mengenai rukun qiyas?",
+        options: {
+          A: "Furu' - hukum yang boleh dikaitkan dengan sumber tafsiran yang tidak disepakati",
+          B: "Asal - telah dijelaskan hukumnya dalam sumber-sumber tafsiran yang tidak disepakati",
+          C: "Hukum asal - masalah di mana hukum tidak dinyatakan dalam al-Quran, sunah serta ijmak",
+          D: "'Illah - sifat yang berupa sebab yang menyebabkan lahir hukum asal yang sama dengan hukum furu'"
+        },
+        answer: "D"
+      },
+      {
+        id: 7,
+        q: "Skop ajaran Islam meliputi aspek akidah, syariah dan akhlak. Apakah yang dimaksudkan sebagai akidah?",
+        options: {
+          A: "Keimanan kepada nilai-nilai murni yang mutlak dan hakiki sebagaimana diwajibkan oleh Islam",
+          B: "Keadaan jiwa yang mendorong ke arah melahirkan perbuatan tanpa pemikiran dan penelitian",
+          C: "Segala ketentuan yang telah ditetapkan oleh Allah SWT untuk manusia, yang dibawa oleh para RasulNya yang berupa hukum hakam",
+          D: "Sifat yang tertanam dalam diri yang dapat mengeluarkan sesuatu perbuatan mudah tanpa pemikiran, penelitian dan paksaan"
+        },
+        answer: "A"
+      },
+      {
+        id: 8,
+        stimulus: "Jual beli tanpa lafaz ijab dan qabul dibolehkan kerana tidak bercanggah dengan syarak.",
+        q: "Apakah sumber tafsiran yang tidak disepakati merujuk kepada pernyataan di atas?",
+        options: {
+          A: "Al-Urf",
+          B: "Istishab",
+          C: "Istihsan",
+          D: "Syariat yang terdahulu"
+        },
+        answer: "A"
+      },
+      {
+        id: 9,
+        q: "Manakah antara berikut BUKAN merupakan keistimewaan Islam?",
+        options: {
+          A: "Syumul",
+          B: "Rabbani",
+          C: "Insaniah",
+          D: "Universal"
+        },
+        answer: "C"
+      },
+      {
+        id: 10,
+        q: "Apakah elemen yang berkaitan dengan wasatiyyah?",
+        items: ["i. Keadilan", "ii. Kesatuan", "iii. Keganasan", "iv. Ketamakan"],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "ii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 11,
+        q: "Manakah antara berikut BUKAN merupakan konsep universal?",
+        items: [
+          "i. Terikat dengan tempat dan ruang",
+          "ii. Sesuai untuk orang Melayu yang beragama Islam",
+          "iii. Wujud di seluruh dunia dan bersesuaian sepanjang masa",
+          "iv. Kedudukan di sisi Allah SWT mengambil kira aspek warna kulit"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 12,
+        stimulus: "Waqi'iyyah bermaksud ajaran Islam bersifat praktikal dan realistik iaitu bersesuaian dengan realiti kehidupan manusia.",
+        q: "Berdasarkan pernyataan di atas, apakah contoh yang bersesuaian?",
+        items: [
+          "i. Ali menggunakan tayamum untuk berwuduk kerana ketiadaan air",
+          "ii. Ain mendirikan solat dalam keadaan duduk kerana kakinya lenguh",
+          "iii. Amir tidak membayar zakat pendapatan kerana belum mencapai kadar nisab yang ditetapkan",
+          "iv. Alisa melaksanakan solat jamak dan qasar sepanjang perjalanannya dari Segamat ke Alor Setar"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "C"
+      },
+      {
+        id: 13,
+        q: "Apakah perkataan asal akidah dari segi bahasa?",
+        options: {
+          A: "Al-'aqdu",
+          B: "Al-aaqada",
+          C: "Al-aqadina",
+          D: "Al-aqdatain"
+        },
+        answer: "A"
+      },
+      {
+        id: 14,
+        q: "Manakah antara berikut menunjukkan maksud al-rabtu bi quwwah?",
+        options: {
+          A: "Kepercayaan",
+          B: "Diikat dengan kuat",
+          C: "Mengukuhkan atau kukuh",
+          D: "Keimanan yang teguh dan pasti"
+        },
+        answer: "B"
+      },
+      {
+        id: 15,
+        stimulusTable: [
+          { left: "Beriman dengan sifat Allah SWT", right: ["Wujud", "Qidam", "Baqa'"] },
+          { left: "X", right: ["Al-Khaliq", "Al-Hayat", "Al-Razzaq"] }
+        ],
+        q: "Berdasarkan pernyataan di atas, al-Albani membahagikan tiga jalan menuju keimanan. Apakah jalan yang dinyatakan di X?",
+        options: {
+          A: "Beriman dengan zat Allah SWT",
+          B: "Beriman dengan nama Allah SWT",
+          C: "Beriman dengan perbuatan Allah SWT",
+          D: "Beriman dengan qada' dan qadar Allah SWT"
+        },
+        answer: "C"
+      },
+      {
+        id: 16,
+        q: "Manakah antara berikut merupakan maksud tauhid uluhiyyah?",
+        options: {
+          A: "Yakin bahawa Allah SWT merupakan satu-satunya Tuhan yang menciptakan alam",
+          B: "Yakin bahawa Allah SWT merupakan Tuhan yang wajib disembah dengan penuh iktikad dan percaya",
+          C: "Yakin bahawa Allah SWT mempunyai nama dan sifat yang agung dan tiada makhluk yang menyamai sifat-Nya",
+          D: "Yakin bahawa Allah SWT merupakan Tuhan sekalian alam dan tidak mempunyai keaiban dari segi sifat, perbuatan dan nama-Nya"
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        q: "Manakah antara berikut merupakan perkara yang merosakkan akidah dari aspek perbuatan?",
+        items: [
+          "i. Mempelajari sihir dengan tujuan menyihir musuh",
+          "ii. Memakai tangkal dengan tujuan perubatan",
+          "iii. Menafikan suruhan kewajipan solat",
+          "iv. Memperlekeh larangan zina"
+        ],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 18,
+        q: "Apakah yang dimaksudkan dengan rasul?",
+        options: {
+          A: "Seorang utusan yang dipilih oleh Allah SWT untuk menyebarkan Islam hanya untuk dirinya",
+          B: "Seorang utusan yang dipilih Allah SWT untuk mengamalkan ajaran untuk dirinya",
+          C: "Seorang utusan yang dipilih Allah SWT untuk menyebarkan Islam ke seluruh alam",
+          D: "Seorang utusan yang diberikan mukjizat untuk pertahankan diri sendiri"
+        },
+        answer: "C"
+      },
+      {
+        id: 19,
+        q: "Siapakah yang diberikan karamah oleh Allah SWT?",
+        options: {
+          A: "Manusia biasa",
+          B: "Ulama",
+          C: "Rasul",
+          D: "Wali"
+        },
+        answer: "D"
+      },
+      {
+        id: 20,
+        q: "Manakah antara berikut merupakan rasul ulu al-azmi?",
+        options: {
+          A: "Nabi Nuh AS, Nabi Daud AS, Nabi Ibrahim AS, Nabi Musa AS",
+          B: "Nabi Nuh AS, Nabi Musa AS, Nabi Isa AS, Nabi Ishaq dan Nabi Muhammad SAW",
+          C: "Nabi Nuh AS, Nabi Idris AS, Nabi Musa AS, Nabi Ibrahim AS dan Nabi Muhammad SAW",
+          D: "Nabi Nuh AS, Nabi Isa AS, Nabi Ibrahim AS, Nabi Musa AS dan Nabi Muhammad SAW"
+        },
+        answer: "D"
+      },
+      {
+        id: 21,
+        q: "Manakah antara berikut merupakan kaedah penurunan wahyu al-Quran kepada Rasulullah SAW?",
+        items: [
+          "i. Dalam keadaan tidur didatangi cahaya seperti cahaya subuh",
+          "ii. Perantaraan melalui malaikat Jibril AS dan Mikail AS",
+          "iii. Ketika sedang berjalan terdengar suara dari langit",
+          "iv. Mimpi semasa Israk dan Mikraj"
+        ],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 22,
+        q: "Apakah maksud perkara ghaib dalam Islam?",
+        options: {
+          A: "Perkara yang tidak dapat dilihat dan hanya diketahui melalui wahyu",
+          B: "Perkara yang dapat dijelaskan dan dibuktikan melalui sains moden",
+          C: "Perkara yang boleh dilihat dengan mata kasar manusia",
+          D: "Perkara yang hanya wujud dalam mimpi"
+        },
+        answer: "A"
+      },
+      {
+        id: 23,
+        q: "Mengapakah hari kiamat dikategorikan sebagai perkara ghaib?",
+        options: {
+          A: "Telah ditentukan masa dan tarikhnya oleh Allah SWT",
+          B: "Telah wujud tanda-tanda kiamat pada masa sekarang",
+          C: "Telah ramai ulama meninggal dunia dan diangkat ilmu agama",
+          D: "Telah diramal kajian Barat dengan menggunakan alatan sains"
+        },
+        answer: "A"
+      },
+      {
+        id: 24,
+        q: "Manakah antara berikut PALING TEPAT mengenai kronologi alam barzakh?",
+        options: {
+          A: "Hari kebangkitan, syafaat, padang mahsyar dan hisab",
+          B: "Kematian, hari kebangkitan, padang mahsyar, syafaat dan hisab",
+          C: "Penyerahan catatan amal, syafaat, syurga atau neraka dan hisab",
+          D: "Hisab, hari kebangkitan, padang mahsyar dan telaga Rasulullah SAW"
+        },
+        answer: "B"
+      },
+      {
+        id: 25,
+        q: "Manakah antara berikut merupakan istilah-istilah yang digunakan untuk hari kiamat dalam al-Quran?",
+        items: ["i. Yaum al-Hasrah", "ii. Yaum al-Arbiah", "iii. Yaum al-Hisab", "iv. Yaum al-Eid"],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        stimulus: "Banyak isyarat dan tanda kiamat kecil yang telah berlaku pada masa kini.",
+        q: "Apakah contoh yang bersesuaian dengan pernyataan di atas?",
+        items: [
+          "i. Wanita berpakaian tetapi bertelanjang di tempat awam",
+          "ii. Al-Quran dibaca dan tidak diamalkan dalam kehidupan",
+          "iii. Makhluk aneh keluar dari bumi yang dikenali sebagai dabbah",
+          "iv. Minuman keras diminum secara terbuka dalam khalayak ramai"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 27,
+        q: "Apakah yang dimaksudkan dengan qada?",
+        options: {
+          A: "Ketetapan Allah SWT yang telah berlaku mengikut ilmu dan kehendak-Nya",
+          B: "Hukuman yang diberikan oleh Allah SWT di akhirat",
+          C: "Pengetahuan Allah SWT terhadap segala perkara yang akan berlaku",
+          D: "Perbuatan manusia yang bebas daripada kehendak Allah SWT"
+        },
+        answer: "A"
+      },
+      {
+        id: 28,
+        q: "Manakah antara berikut merupakan definisi takdir muallaq?",
+        options: {
+          A: "Ketentuan yang muktamad tertulis di luh mahfuz",
+          B: "Ketentuan yang boleh ditambah dan dikurangkan",
+          C: "Ketentuan yang pasti berlaku seperti mati atau hidup",
+          D: "Ketentuan yang boleh berubah dengan usaha manusia"
+        },
+        answer: "D"
+      },
+      {
+        id: 29,
+        q: "Apakah kesan positif beriman kepada qada dan qadar?",
+        items: [
+          "i. Menambahkan rasa sabar dan bersyukur dengan apa yang berlaku",
+          "ii. Menghadapi cemuhan dan tohmahan manusia dengan lebih tenang",
+          "iii. Meningkatkan semangat berusaha sebelum bertawakal kepada Allah SWT",
+          "iv. Melihat sesuatu ujian sebagai perkara yang akan memusnahkan kehidupan"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 30,
+        q: "Apakah definisi syariah dari segi bahasa?",
+        options: {
+          A: "Sumber air",
+          B: "Menghilangkan lapar",
+          C: "Jalan yang terhalang",
+          D: "Menamatkan sesuatu kerja"
+        },
+        answer: "A"
+      },
+      {
+        id: 31,
+        q: "Manakah antara berikut BENAR mengenai komponen maqasid syariah?",
+        options: {
+          A: "Hifz al-alam",
+          B: "Hifz al-maut",
+          C: "Hifz al-quran",
+          D: "Hifz al-nasab"
+        },
+        answer: "D"
+      },
+      {
+        id: 32,
+        q: "Manakah antara berikut BENAR dalam menjamin usaha pemilikan dan penguasaan harta?",
+        items: ["i. Larangan riba", "ii. Larangan rasuah", "iii. Larangan berzina", "iv. Larangan khurafat"],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 33,
+        q: "Pilih pernyataan yang BENAR mengenai pelaksanaan syariah secara kolektif.",
+        items: [
+          "i. Menjalankan ibadah solat, puasa, zakat dan haji",
+          "ii. Mengaplikasi konsep amar makruf nahi mungkar",
+          "iii. Melaksanakan jihad ke jalan yang diredai Allah SWT",
+          "iv. Menyebarkan dakwah supaya mentaati Allah SWT dan rasulNya"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "D"
+      },
+      {
+        id: 34,
+        q: "Manakah antara pernyataan berikut BENAR mengenai khilafiah?",
+        items: [
+          "i. Percanggahan dan wujud perbezaaan",
+          "ii. Perselisihan seseorang pada sesuatu perkara",
+          "iii. Persepakatan yang dipersetujui oleh dua pihak",
+          "iv. Perselisihan yang berlaku antara mazhab-mazhab"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 35,
+        stimulus: "Dalam kes faraid, Saidina Abu Bakar menyatakan bahawa seorang nenek yang telah kematian cucunya (dengan syarat tiada ibu) tidak mendapat sebarang bahagian. Namun, Mughirah bin Syu'bah dan Muhammad bin Maslamah pernah melihat Nabi Muhammad SAW memberikan 1/6 bahagian kepada nenek yang telah kematian cucu.",
+        q: "Berdasarkan situasi di atas, mengapakah perkara ini boleh berlaku?",
+        options: {
+          A: "Kesukaran dalam menghimpunkan hadis-hadis",
+          B: "Pemahaman dan pentafsiran nas yang berbeza",
+          C: "Sahabat atau mujtahid terlupa tentang sesuatu hadis",
+          D: "Metodologi dalam mengistinbatkan hukum yang berbeza"
+        },
+        answer: "A"
+      },
+      {
+        id: 36,
+        stimulus: "Mariam telah diceraikan oleh suaminya meskipun baru berkahwin tiga bulan. Disebabkan itu, Mariam mengalami kemurungan sehinggakan dia pernah membuat cubaan untuk terjun dari tingkat tiga rumahnya beberapa kali namun berjaya dihalang oleh ibu bapanya.",
+        q: "Berdasarkan situasi di atas, apakah komponen maqasid syariah yang diaplikasikan oleh ibu bapa Mariam?",
+        options: {
+          A: "Menjamin kehormatan dan maruah diri",
+          B: "Menjamin keselamatan nyawa dan tubuh badan",
+          C: "Menjamin kesucian dan kepercayaan beragama",
+          D: "Menjamin kemurnian fikiran dan kewarasan akal"
+        },
+        answer: "B"
+      },
+      {
+        id: 37,
+        q: "Apakah yang dimaksudkan dengan ibadah khusus?",
+        options: {
+          A: "Amalan yang dilakukan secara rutin pada setiap hari",
+          B: "Amalan yang dilakukan dengan niat mendapat manfaat di dunia",
+          C: "Amalan yang telah ditentukan bentuk, waktu dan cara oleh syarak",
+          D: "Amalan spontan mengikut panduan dan petua nenek moyang zaman dahulu"
+        },
+        answer: "C"
+      },
+      {
+        id: 38,
+        q: "Manakah antara berikut BENAR mengenai syarat amalan menjadi ibadah?",
+        options: {
+          A: "Amalan yang dikerjakan itu disangkal oleh Islam",
+          B: "Niat yang baik untuk mendapat pujian manusia",
+          C: "Pelaksanaan ibadah dengan penuh kelalaian",
+          D: "Tertakluk kepada batas hukum syariah"
+        },
+        answer: "D"
+      },
+      {
+        id: 39,
+        q: "Manakah antara berikut merupakan salah faham tentang ibadah?",
+        items: [
+          "i. Solat hanya dilakukan di masjid",
+          "ii. Mengutamakan solat sunat dari fardu",
+          "iii. Amalan harian tidak boleh diniatkan ibadah",
+          "iv. Boleh membaca al-Quran yang dihafal tanpa wuduk"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "A"
+      },
+      {
+        id: 40,
+        q: "Manakah antara berikut BUKAN merupakan kesan beribadah dalam kehidupan seorang muslim?",
+        options: {
+          A: "Menyuburkan kasih sayang apabila bersedekah",
+          B: "Melaksanakan solat fardu dengan lewat setiap hari",
+          C: "Menyemai ukhuwah ketika solat berjamaah di masjid",
+          D: "Menyantuni binatang peliharaan dengan baik dan berbudi pekerti"
+        },
+        answer: "B"
+      },
+      {
+        id: 41,
+        q: "Manakah antara berikut TIDAK BENAR mengenai kesan penghayatan fardu ain dan fardu kifayah kepada negara?",
+        options: {
+          A: "Pentadbiran negara berjalan lancar",
+          B: "Menjadikan negara aman dari jenayah",
+          C: "Melahirkan individu rasis terhadap negara",
+          D: "Pembangunan negara seimbang rohani dan jasmani"
+        },
+        answer: "C"
+      },
+      {
+        id: 42,
+        q: "Manakah antara berikut merupakan contoh kelonggaran dalam beribadah?",
+        options: {
+          A: "Muzamil melaksanakan solat dalam keadaan duduk ketika uzur",
+          B: "Nurul meninggalkan puasa Ramadan mengikut pilihan diri sendiri",
+          C: "Zaki melaksanakan solat jamak apabila bermusafir ke tempat maksiat",
+          D: "Maisarah mengqadakan puasanya pada Hari Raya Aidilfitri dan Hari Raya Aidiladha"
+        },
+        answer: "B"
+      },
+      {
+        id: 43,
+        q: "Manakah antara berikut BUKAN perbuatan ibadah dalam kehidupan harian?",
+        items: [
+          "i. Mencari nafkah untuk keluarga",
+          "ii. Membuang sampah di halaman jiran",
+          "iii. Meletakkan kereta di hadapan rumah jiran",
+          "iv. Melaksanakan kerja di pejabat dengan bersungguh-sungguh"
+        ],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "C"
+      },
+      {
+        id: 44,
+        q: "Manakah antara berikut BUKAN merupakan definisi akhlak dari sudut bahasa?",
+        options: {
+          A: "Perangai atau tingkah laku",
+          B: "Pegangan atau agama",
+          C: "Norma-norma hukum",
+          D: "Sifat semulajadi"
+        },
+        answer: "C"
+      },
+      {
+        id: 45,
+        q: "Manakah antara berikut BUKAN merupakan contoh akhlak mazmumah?",
+        options: {
+          A: "Ujub",
+          B: "Iffah",
+          C: "Kazib",
+          D: "Ghibah"
+        },
+        answer: "B"
+      },
+      {
+        id: 46,
+        q: "Manakah antara berikut BENAR mengenai akhlak terhadap Allah SWT?",
+        items: [
+          "i. Menjaga kebersihan dan kesihatan diri sebaiknya",
+          "ii. Menerima takdir yang telah ditetapkan kepadanya",
+          "iii. Sentiasa tenang dan sabar menghadapi ujian hidup",
+          "iv. Bertolak ansur dan bersikap adil sesama masyarakat"
+        ],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "C"
+      },
+      {
+        id: 47,
+        q: "Apakah signifikan Islam tidak membenarkan perbuatan cemuhan dan umpatan?",
+        items: [
+          "i. Bersangka baik sesama manusia",
+          "ii. Merendah diri dalam semua keadaan",
+          "iii. Menjauhi hubungan baik antara masyarakat",
+          "iv. Mengawal lisan supaya bercakap perkara yang baik"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 48,
+        q: "Manakah antara berikut BENAR mengenai kaedah dalam memperkasakan akhlak?",
+        items: [
+          "i. Menerapkan nilai-nilai positif dan negatif ke seluruh dunia",
+          "ii. Mengamalkan sifat mahmudah dalam diri setiap muslim",
+          "iii. Melaksanakan ibadah mengikut tatacara yang ditetapkan",
+          "iv. Mendekatkan diri dengan orang-orang yang soleh dan baik"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "D"
+      },
+      {
+        id: 49,
+        stimulus: "Cabaran pembentukan akhlak melibatkan aspek dalaman dan luaran",
+        q: "Berdasarkan pernyataan di atas, apakah contoh keruntuhan akhlak yang sering berlaku dalam kalangan remaja masa kini?",
+        items: [
+          "i. Terlibat dengan pergaulan bebas antara lelaki dan wanita",
+          "ii. Terjebak dengan trend subuh berjemaah di masjid-masjid terpilih",
+          "iii. Terikut dengan budaya melepak hingga lewat malam tanpa tujuan",
+          "iv. Terpengaruh dengan gaya hidup selebriti muslim yang kerap hadir ke kuliah agama"
+        ],
+        options: {
+          A: "i dan ii",
+          B: "i dan iii",
+          C: "ii dan iii",
+          D: "iii dan iv"
+        },
+        answer: "B"
+      },
+      {
+        id: 50,
+        stimulus: "Individu, keluarga dan masyarakat perlu berusaha dan berganding bahu untuk menangani cabaran dalam pembentukan akhlak seseorang muslim",
+        q: "Berdasarkan pernyataan di atas, manakah antara berikut BENAR mengenai strategi terbaik dalam melahirkan muslim yang berkeperibadian mulia?",
+        items: [
+          "i. Memfokuskan kehidupan hedonisme di negara Islam",
+          "ii. Menunjukkan akhlak mahmudah kepada anak-anak",
+          "iii. Membangunkan persekitaran sosial yang positif",
+          "iv. Membiasakan diri dengan melakukan kebaikan"
+        ],
+        options: {
+          A: "i, ii dan iii",
+          B: "i, ii dan iv",
+          C: "i, iii dan iv",
+          D: "ii, iii dan iv"
+        },
+        answer: "D"
+      }
+    ];
+
+    // =========================================================================
+    // 2. WEB AUDIO API SYNTHESIZED SOUND EFFECTS
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+        if (muted) return;
+        try {
+          const c = getCtx();
+          if (!c) return;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+          gain.gain.setValueAtTime(0.0001, c.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(volume, c.currentTime + delay + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(c.currentTime + delay);
+          osc.stop(c.currentTime + delay + duration + 0.02);
+        } catch (e) {
+          // Ignore audio errors
+        }
+      }
+
+      return {
+        toggle() {
+          muted = !muted;
+          return !muted;
+        },
+        isMuted() {
+          return muted;
+        },
+        bell() {
+          // Classic pleasant school bell chime
+          playTone(880, 0.45, 'triangle', 0.14, 0);
+          playTone(1318.5, 0.55, 'sine', 0.10, 0.08);
+          playTone(1760, 0.65, 'sine', 0.06, 0.16);
+        },
+        correct() {
+          playTone(587.33, 0.14, 'sine', 0.12, 0);
+          playTone(880, 0.25, 'sine', 0.13, 0.09);
+        },
+        wrong() {
+          playTone(220, 0.18, 'sawtooth', 0.07, 0);
+          playTone(175, 0.24, 'sawtooth', 0.07, 0.1);
+        },
+        click() {
+          playTone(520, 0.05, 'triangle', 0.05, 0);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. GAME STATE
+    // =========================================================================
+    let state = {
+      screen: 'start', // 'start' | 'quiz' | 'end'
+      mode: 'practice', // 'practice' | 'exam'
+      isRetryWrong: false,
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { questionId: 'A'|'B'|'C'|'D' }
+      flagged: new Set(),
+      score: 0,
+      streak: 0,
+      startTime: null,
+      elapsedSeconds: 0,
+      examRemainingSeconds: 75 * 60, // 1 Jam 15 Minit
+      timerInterval: null,
+      reviewFilter: 'all'
+    };
+
+    // =========================================================================
+    // 4. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      startScreen: document.getElementById('startScreen'),
+      quizScreen: document.getElementById('quizScreen'),
+      endScreen: document.getElementById('endScreen'),
+      homeBtn: document.getElementById('homeBtn'),
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      soundLabel: document.getElementById('soundLabel'),
+      shuffleCheckbox: document.getElementById('shuffleCheckbox'),
+      startPracticeBtn: document.getElementById('startPracticeBtn'),
+      startExamBtn: document.getElementById('startExamBtn'),
+
+      // Quiz UI
+      modeBadge: document.getElementById('modeBadge'),
+      questionCounter: document.getElementById('questionCounter'),
+      practiceStats: document.getElementById('practiceStats'),
+      liveScore: document.getElementById('liveScore'),
+      liveStreak: document.getElementById('liveStreak'),
+      examTimerBox: document.getElementById('examTimerBox'),
+      timerDisplay: document.getElementById('timerDisplay'),
+      progressBarFill: document.getElementById('progressBarFill'),
+      questionCard: document.getElementById('questionCard'),
+      qNumberTag: document.getElementById('qNumberTag'),
+      retryTag: document.getElementById('retryTag'),
+      flagBtn: document.getElementById('flagBtn'),
+      flagIcon: document.getElementById('flagIcon'),
+      flagText: document.getElementById('flagText'),
+      stimulusContainer: document.getElementById('stimulusContainer'),
+      stimulusContent: document.getElementById('stimulusContent'),
+      questionText: document.getElementById('questionText'),
+      romanItemsContainer: document.getElementById('romanItemsContainer'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      feedbackBanner: document.getElementById('feedbackBanner'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackText: document.getElementById('feedbackText'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      nextBtnText: document.getElementById('nextBtnText'),
+      submitExamBtn: document.getElementById('submitExamBtn'),
+
+      // OMR Modal
+      openOmrBtn: document.getElementById('openOmrBtn'),
+      omrModal: document.getElementById('omrModal'),
+      closeOmrBtn: document.getElementById('closeOmrBtn'),
+      omrCloseFooterBtn: document.getElementById('omrCloseFooterBtn'),
+      omrGrid: document.getElementById('omrGrid'),
+      omrSummary: document.getElementById('omrSummary'),
+      legendPractice: document.getElementById('legendPractice'),
+      legendExam: document.getElementById('legendExam'),
+
+      // End Screen
+      gradeLetter: document.getElementById('gradeLetter'),
+      reportSubtitle: document.getElementById('reportSubtitle'),
+      finalScoreText: document.getElementById('finalScoreText'),
+      finalPercentText: document.getElementById('finalPercentText'),
+      finalAccuracyText: document.getElementById('finalAccuracyText'),
+      finalTimeText: document.getElementById('finalTimeText'),
+      retryWrongBtn: document.getElementById('retryWrongBtn'),
+      wrongCountBadge: document.getElementById('wrongCountBadge'),
+      playAgainBtn: document.getElementById('playAgainBtn'),
+      reviewList: document.getElementById('reviewList'),
+
+      // Confirm Modal
+      confirmModal: document.getElementById('confirmModal'),
+      confirmIcon: document.getElementById('confirmIcon'),
+      confirmTitle: document.getElementById('confirmTitle'),
+      confirmMessage: document.getElementById('confirmMessage'),
+      confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+      confirmOkBtn: document.getElementById('confirmOkBtn'),
+
+      confettiCanvas: document.getElementById('confettiCanvas')
+    };
+
+    // =========================================================================
+    // 5. HELPER FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      if (hrs > 0) return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      return `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function getGrade(percent) {
+      if (percent >= 90) return { grade: 'A+', msg: 'Cemerlang sekali! Anda benar-benar bersedia untuk peperiksaan!' };
+      if (percent >= 80) return { grade: 'A', msg: 'Tahniah! Penguasaan CTU101 anda sangat mantap!' };
+      if (percent >= 75) return { grade: 'A-', msg: 'Hebat! Teruskan momentum ulang kaji anda!' };
+      if (percent >= 70) return { grade: 'B+', msg: 'Bagus! Sedikit lagi usaha untuk mencapai gred A.' };
+      if (percent >= 65) return { grade: 'B', msg: 'Prestasi yang baik. Semak semula soalan yang terlepas.' };
+      if (percent >= 60) return { grade: 'B-', msg: 'Memuaskan. Cuba ulang soalan yang salah untuk lebih yakin.' };
+      if (percent >= 55) return { grade: 'C+', msg: 'Lulus. Luangkan sedikit masa lagi untuk mengulang kaji nota.' };
+      if (percent >= 50) return { grade: 'C', msg: 'Lulus sederhana. Fokuskan pada topik yang masih keliru.' };
+      return { grade: 'F', msg: 'Jangan berputus asa! Gunakan butang Ulang Soalan Salah untuk berlatih lagi.' };
+    }
+
+    let confirmCallback = null;
+    function showConfirm({ icon = '📬', title, message, okText = 'Ya, Teruskan', onConfirm }) {
+      el.confirmIcon.textContent = icon;
+      el.confirmTitle.textContent = title;
+      el.confirmMessage.textContent = message;
+      el.confirmOkBtn.textContent = okText;
+      confirmCallback = onConfirm;
+      el.confirmModal.classList.remove('hidden');
+      el.confirmModal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      el.confirmModal.classList.add('hidden');
+      el.confirmModal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    // =========================================================================
+    // 6. START & SCREEN SWITCHING
+    // =========================================================================
+    function switchScreen(name) {
+      state.screen = name;
+      el.startScreen.classList.toggle('hidden', name !== 'start');
+      el.quizScreen.classList.toggle('hidden', name !== 'quiz');
+      el.endScreen.classList.toggle('hidden', name !== 'end');
+      el.homeBtn.classList.toggle('hidden', name === 'start');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz(mode, customQuestions = null, isRetryWrong = false) {
+      clearInterval(state.timerInterval);
+      stopConfetti();
+
+      state.mode = mode;
+      state.isRetryWrong = isRetryWrong;
+      const baseList = customQuestions ? [...customQuestions] : [...ALL_QUESTIONS];
+      state.questions = (!isRetryWrong && el.shuffleCheckbox.checked) ? shuffleArray(baseList) : baseList;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.flagged = new Set();
+      state.score = 0;
+      state.streak = 0;
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+      state.examRemainingSeconds = 75 * 60;
+
+      // Configure Mode UI
+      if (mode === 'practice') {
+        el.modeBadge.textContent = '📖 Mod Latihan';
+        el.modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        el.practiceStats.classList.remove('hidden');
+        el.examTimerBox.classList.add('hidden');
+        el.flagBtn.classList.add('hidden');
+        el.submitExamBtn.classList.add('hidden');
+        el.legendPractice.classList.remove('hidden');
+        el.legendExam.classList.add('hidden');
+      } else {
+        el.modeBadge.textContent = '⏱️ Mod Peperiksaan';
+        el.modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+        el.practiceStats.classList.add('hidden');
+        el.examTimerBox.classList.remove('hidden');
+        el.flagBtn.classList.remove('hidden');
+        el.submitExamBtn.classList.remove('hidden');
+        el.legendPractice.classList.add('hidden');
+        el.legendExam.classList.remove('hidden');
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          state.examRemainingSeconds--;
+          updateTimerUI();
+          if (state.examRemainingSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            finishQuiz();
+          }
+        }, 1000);
+      }
+
+      el.retryTag.classList.toggle('hidden', !isRetryWrong);
+      SoundFX.bell();
+      switchScreen('quiz');
+      renderQuestion();
+    }
+
+    function updateTimerUI() {
+      el.timerDisplay.textContent = formatTime(Math.max(0, state.examRemainingSeconds));
+      if (state.examRemainingSeconds <= 300) {
+        el.examTimerBox.classList.add('animate-pulse', 'bg-red-100', 'border-red-400');
+      } else {
+        el.examTimerBox.classList.remove('animate-pulse', 'bg-red-100', 'border-red-400');
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER QUESTION
+    // =========================================================================
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const selected = state.userAnswers[q.id];
+
+      // Animate card subtly
+      el.questionCard.classList.remove('animate-enter');
+      void el.questionCard.offsetWidth;
+      el.questionCard.classList.add('animate-enter');
+
+      // Counter & Ruler Progress
+      el.questionCounter.textContent = `Soalan ${state.currentIndex + 1} / ${total}`;
+      el.qNumberTag.textContent = `SOALAN #${q.id}`;
+      const progressPct = ((state.currentIndex + 1) / total) * 100;
+      el.progressBarFill.style.width = `${progressPct}%`;
+
+      // Practice stats
+      el.liveScore.textContent = state.score;
+      el.liveStreak.textContent = state.streak;
+
+      // Flag button state (Exam Mode)
+      if (state.mode === 'exam') {
+        const isFlagged = state.flagged.has(q.id);
+        el.flagBtn.className = isFlagged
+          ? 'px-3 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-300 text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95 shadow-sm'
+          : 'px-3 py-1.5 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition active:scale-95';
+        el.flagText.textContent = isFlagged ? 'Ditanda' : 'Tanda Soalan';
+      }
+
+      // Stimulus / Table
+      if (q.stimulus || q.stimulusTable) {
+        el.stimulusContainer.classList.remove('hidden');
+        if (q.stimulusTable) {
+          let tableHtml = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse bg-white/80 rounded-xl overflow-hidden border border-amber-300">
+            <tbody>`;
+          q.stimulusTable.forEach(row => {
+            tableHtml += `<tr class="border-b border-amber-200 last:border-b-0">
+              <td class="p-3 font-bold text-slate-900 bg-amber-100/60 border-r border-amber-200 w-1/2">${row.left}</td>
+              <td class="p-3 text-slate-800">
+                <ul class="space-y-1">
+                  ${row.right.map(item => `<li>• ${item}</li>`).join('')}
+                </ul>
+              </td>
+            </tr>`;
+          });
+          tableHtml += `</tbody></table></div>`;
+          el.stimulusContent.innerHTML = tableHtml;
+        } else {
+          el.stimulusContent.textContent = `"${q.stimulus}"`;
+        }
+      } else {
+        el.stimulusContainer.classList.add('hidden');
+      }
+
+      // Question text
+      el.questionText.textContent = q.q;
+
+      // Roman numeral items
+      if (q.items && q.items.length > 0) {
+        el.romanItemsContainer.classList.remove('hidden');
+        el.romanItemsContainer.innerHTML = q.items.map(item => {
+          const parts = item.match(/^([ivx]+\.)\s*(.*)$/i);
+          if (parts) {
+            return `<div class="flex items-start gap-2.5 text-sm sm:text-base text-slate-800">
+              <span class="font-bold text-[#1d4430] min-w-[24px]">${parts[1]}</span>
+              <span>${parts[2]}</span>
+            </div>`;
+          }
+          return `<div class="text-sm sm:text-base text-slate-800">${item}</div>`;
+        }).join('');
+      } else {
+        el.romanItemsContainer.classList.add('hidden');
+      }
+
+      // Options A, B, C, D
+      const keys = ['A', 'B', 'C', 'D'];
+      const isPracticeAnswered = state.mode === 'practice' && Boolean(selected);
+
+      el.optionsContainer.innerHTML = keys.map(key => {
+        let btnClasses = 'omr-option w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-start gap-3.5 cursor-pointer';
+        let bubbleClasses = 'omr-bubble w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 font-display font-bold text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5';
+
+        if (isPracticeAnswered) {
+          if (key === q.answer) {
+            btnClasses += ' border-emerald-500 bg-emerald-50/95 ring-2 ring-emerald-200';
+            bubbleClasses += ' bg-emerald-600 border-emerald-600 text-white';
+          } else if (key === selected && selected !== q.answer) {
+            btnClasses += ' border-rose-500 bg-rose-50/95';
+            bubbleClasses += ' bg-rose-600 border-rose-600 text-white';
+          } else {
+            btnClasses += ' border-slate-200 opacity-65';
+            bubbleClasses += ' border-slate-300 text-slate-500 bg-white';
+          }
+        } else if (selected === key) {
+          // Exam mode selected
+          btnClasses += ' border-[#1d4430] bg-emerald-50/80 ring-2 ring-emerald-200';
+          bubbleClasses += ' bg-[#1d4430] border-[#1d4430] text-amber-300';
+        } else {
+          btnClasses += ' border-slate-200';
+          bubbleClasses += ' border-slate-400 text-slate-700 bg-white';
+        }
+
+        return `<button type="button" data-option="${key}" ${isPracticeAnswered ? 'disabled' : ''} class="${btnClasses}">
+          <span class="${bubbleClasses}">${key}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug pt-0.5">${q.options[key]}</span>
+        </button>`;
+      }).join('');
+
+      // Attach option click listeners
+      el.optionsContainer.querySelectorAll('button[data-option]').forEach(btn => {
+        btn.addEventListener('click', () => handleSelectOption(btn.dataset.option));
+      });
+
+      // Feedback banner in Practice Mode
+      if (isPracticeAnswered) {
+        el.feedbackBanner.classList.remove('hidden');
+        if (selected === q.answer) {
+          el.feedbackBanner.className = 'rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-50 text-emerald-900 text-sm sm:text-base font-semibold flex items-center gap-3';
+          el.feedbackIcon.textContent = '🎉';
+          el.feedbackText.innerHTML = `<strong>Tepat sekali!</strong> Jawapan anda <strong>${selected}</strong> adalah betul.`;
+        } else {
+          el.feedbackBanner.className = 'rounded-2xl p-4 border-2 border-rose-400 bg-rose-50 text-rose-900 text-sm sm:text-base font-semibold flex items-center gap-3';
+          el.feedbackIcon.textContent = '❌';
+          el.feedbackText.innerHTML = `<strong>Kurang tepat.</strong> Jawapan yang betul ialah <strong>${q.answer}: ${q.options[q.answer]}</strong>.`;
+        }
+      } else {
+        el.feedbackBanner.classList.add('hidden');
+      }
+
+      // Navigation buttons
+      el.prevBtn.disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === total - 1;
+      if (state.mode === 'practice') {
+        el.nextBtnText.textContent = isLast ? 'Lihat Kad Laporan' : 'Seterusnya';
+      } else {
+        el.nextBtnText.textContent = isLast ? 'Semak & Hantar' : 'Seterusnya';
+      }
+    }
+
+    function handleSelectOption(optionKey) {
+      const q = state.questions[state.currentIndex];
+      if (state.mode === 'practice' && state.userAnswers[q.id]) return;
+
+      state.userAnswers[q.id] = optionKey;
+
+      if (state.mode === 'practice') {
+        if (optionKey === q.answer) {
+          state.score++;
+          state.streak++;
+          SoundFX.correct();
+        } else {
+          state.streak = 0;
+          SoundFX.wrong();
+        }
+      } else {
+        SoundFX.click();
+      }
+
+      renderQuestion();
+    }
+
+    function goNext() {
+      const total = state.questions.length;
+      if (state.currentIndex < total - 1) {
+        state.currentIndex++;
+        SoundFX.click();
+        renderQuestion();
+      } else {
+        if (state.mode === 'practice') {
+          finishQuiz();
+        } else {
+          promptSubmitExam();
+        }
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        SoundFX.click();
+        renderQuestion();
+      }
+    }
+
+    function promptSubmitExam() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      const unanswered = total - answeredCount;
+      const msg = unanswered > 0
+        ? `Anda telah menjawab ${answeredCount} daripada ${total} soalan. Masih terdapat ${unanswered} soalan yang belum dijawab. Adakah anda pasti mahu menghantar kertas jawapan sekarang?`
+        : `Tahniah! Kesemua ${total} soalan telah dijawab. Hantar kertas jawapan untuk mendapatkan Kad Laporan anda?`;
+
+      showConfirm({
+        icon: '📬',
+        title: 'Hantar Kertas Jawapan?',
+        message: msg,
+        okText: 'Hantar Sekarang',
+        onConfirm: () => finishQuiz()
+      });
+    }
+
+    // =========================================================================
+    // 8. OMR KERTAS JAWAPAN DRAWER
+    // =========================================================================
+    function openOmrModal() {
+      renderOmrGrid();
+      el.omrModal.classList.remove('hidden');
+      el.omrModal.classList.add('flex');
+    }
+
+    function closeOmrModal() {
+      el.omrModal.classList.add('hidden');
+      el.omrModal.classList.remove('flex');
+    }
+
+    function renderOmrGrid() {
+      const total = state.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      el.omrSummary.textContent = `Dijawab: ${answeredCount} / ${total}`;
+
+      el.omrGrid.innerHTML = state.questions.map((q, idx) => {
+        const ans = state.userAnswers[q.id];
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = state.flagged.has(q.id);
+
+        let cls = 'h-11 rounded-xl font-display font-bold text-sm border-2 flex flex-col items-center justify-center transition active:scale-95 relative';
+
+        if (isCurrent) {
+          cls += ' bg-[#1d4430] border-[#1d4430] text-amber-300 ring-2 ring-amber-400';
+        } else if (state.mode === 'practice' && ans) {
+          cls += ans === q.answer
+            ? ' bg-emerald-500 border-emerald-600 text-white'
+            : ' bg-rose-500 border-rose-600 text-white';
+        } else if (state.mode === 'exam' && isFlagged) {
+          cls += ' bg-amber-300 border-amber-600 text-slate-900';
+        } else if (ans) {
+          cls += ' bg-sky-100 border-sky-400 text-sky-900';
+        } else {
+          cls += ' bg-white border-slate-200 text-slate-700 hover:border-slate-400';
+        }
+
+        const sub = ans ? `<span class="text-[10px] leading-none opacity-90">${ans}</span>` : '';
+        return `<button type="button" data-jump="${idx}" class="${cls}">
+          <span class="leading-none">${idx + 1}</span>
+          ${sub}
+        </button>`;
+      }).join('');
+
+      el.omrGrid.querySelectorAll('button[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.jump);
+          closeOmrModal();
+          renderQuestion();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. FINISH QUIZ & REPORT CARD
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+
+      const total = state.questions.length;
+      let correctCount = 0;
+      let answeredCount = 0;
+      const wrongQuestions = [];
+
+      state.questions.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans) answeredCount++;
+        if (ans === q.answer) {
+          correctCount++;
+        } else {
+          wrongQuestions.push(q);
+        }
+      });
+
+      const percent = Math.round((correctCount / total) * 100);
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const gradeInfo = getGrade(percent);
+
+      el.gradeLetter.textContent = gradeInfo.grade;
+      el.reportSubtitle.textContent = gradeInfo.msg;
+      el.finalScoreText.textContent = `${correctCount} / ${total}`;
+      el.finalPercentText.textContent = `${percent}%`;
+      el.finalAccuracyText.textContent = `${accuracy}%`;
+      el.finalTimeText.textContent = formatTime(state.elapsedSeconds);
+
+      if (wrongQuestions.length > 0) {
+        el.retryWrongBtn.classList.remove('hidden');
+        el.wrongCountBadge.textContent = wrongQuestions.length;
+        el.retryWrongBtn.onclick = () => startQuiz('practice', wrongQuestions, true);
+      } else {
+        el.retryWrongBtn.classList.add('hidden');
+      }
+
+      state.reviewFilter = 'all';
+      updateFilterButtons();
+      renderReviewList();
+
+      SoundFX.bell();
+      switchScreen('end');
+
+      if (percent >= 75) {
+        launchConfetti();
+      }
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === state.reviewFilter;
+        btn.className = active
+          ? 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1d4430] text-white transition'
+          : 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+      });
+    }
+
+    function renderReviewList() {
+      const filtered = state.questions.filter(q => {
+        const isCorrect = state.userAnswers[q.id] === q.answer;
+        if (state.reviewFilter === 'correct') return isCorrect;
+        if (state.reviewFilter === 'wrong') return !isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        el.reviewList.innerHTML = `<div class="p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-slate-500 font-semibold">
+          Tiada soalan dalam kategori ini. 🎉
+        </div>`;
+        return;
+      }
+
+      el.reviewList.innerHTML = filtered.map(q => {
+        const userAns = state.userAnswers[q.id];
+        const isCorrect = userAns === q.answer;
+        const statusBadge = isCorrect
+          ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">✅ Betul</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">${userAns ? '❌ Salah' : '⚪ Tidak Dijawab'}</span>`;
+
+        const itemsHtml = q.items
+          ? `<div class="mt-2 pl-3 border-l-2 border-slate-200 text-xs sm:text-sm text-slate-600 space-y-0.5">${q.items.map(i => `<div>${i}</div>`).join('')}</div>`
+          : '';
+
+        return `<div class="p-4 sm:p-5 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-xs sm:text-sm text-slate-500">SOALAN #${q.id}</span>
+            ${statusBadge}
+          </div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base">${q.q}</div>
+          ${itemsHtml}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-100/70 text-emerald-900' : 'bg-rose-100/70 text-rose-900'}">
+              <span class="font-bold">Jawapan Anda:</span> ${userAns ? `${userAns}. ${q.options[userAns]}` : 'Tiada'}
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-100/80 text-emerald-950">
+              <span class="font-bold">Jawapan Skema:</span> ${q.answer}. ${q.options[q.answer]}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. CONFETTI ANIMATION (FOR HIGH SCORES >= 75%)
+    // =========================================================================
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = el.confettiCanvas;
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#f5c542', '#1d4430', '#d9381e', '#38bdf8', '#a855f7', '#22c55e'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.12
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 210) {
+          confettiAnimId = requestAnimationFrame(draw);
+        } else {
+          stopConfetti();
+        }
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      el.confettiCanvas.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 11. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    el.soundToggleBtn.addEventListener('click', () => {
+      const enabled = SoundFX.toggle();
+      el.soundIcon.textContent = enabled ? '🔊' : '🔇';
+      el.soundLabel.textContent = enabled ? 'Bunyi' : 'Senyap';
+      if (enabled) SoundFX.click();
+    });
+
+    el.homeBtn.addEventListener('click', () => {
+      if (state.screen === 'quiz') {
+        showConfirm({
+          icon: '🏠',
+          title: 'Kembali ke Menu Utama?',
+          message: 'Kemajuan kuiz semasa anda tidak akan disimpan. Adakah anda pasti mahu keluar?',
+          okText: 'Ya, Keluar',
+          onConfirm: () => {
+            clearInterval(state.timerInterval);
+            switchScreen('start');
+          }
+        });
+      } else {
+        stopConfetti();
+        switchScreen('start');
+      }
+    });
+
+    el.startPracticeBtn.addEventListener('click', () => startQuiz('practice'));
+    el.startExamBtn.addEventListener('click', () => startQuiz('exam'));
+    el.nextBtn.addEventListener('click', goNext);
+    el.prevBtn.addEventListener('click', goPrev);
+    el.submitExamBtn.addEventListener('click', promptSubmitExam);
+
+    el.flagBtn.addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      if (state.flagged.has(q.id)) {
+        state.flagged.delete(q.id);
+      } else {
+        state.flagged.add(q.id);
+      }
+      SoundFX.click();
+      renderQuestion();
+    });
+
+    el.openOmrBtn.addEventListener('click', openOmrModal);
+    el.closeOmrBtn.addEventListener('click', closeOmrModal);
+    el.omrCloseFooterBtn.addEventListener('click', closeOmrModal);
+    el.omrModal.addEventListener('click', (e) => {
+      if (e.target === el.omrModal) closeOmrModal();
+    });
+
+    el.confirmCancelBtn.addEventListener('click', closeConfirm);
+    el.confirmOkBtn.addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirm();
+      if (cb) cb();
+    });
+
+    el.playAgainBtn.addEventListener('click', () => {
+      stopConfetti();
+      switchScreen('start');
+    });
+
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.filter;
+        updateFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    // Keyboard shortcuts: A/B/C/D, Enter, ArrowRight, ArrowLeft
+    document.addEventListener('keydown', (e) => {
+      if (state.screen !== 'quiz') return;
+      if (!el.omrModal.classList.contains('hidden') || !el.confirmModal.classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        handleSelectOption(key);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      }
+    });
+  </script>
+</body>
+</html>
